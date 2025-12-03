@@ -1,19 +1,19 @@
-# ⚡ Wireless Charging Simulator
+# Wireless Charging Simulator for EENG386 Final Project
 
-An interactive web-based simulation of inductive wireless power transfer between two coaxial circular coils. Built using vanilla HTML, CSS, and JavaScript with no build step required.
+An interactive simulation of inductive wireless power transfer between two coaxial circular coils.
 
 ![Wireless Charging Simulation](https://img.shields.io/badge/Status-Ready-brightgreen) ![License](https://img.shields.io/badge/License-MIT-blue)
 
 ## Overview
 
-This educational simulation demonstrates the fundamental physics behind wireless smartphone charging using electromagnetic induction. Users can adjust physical parameters of a two-coil system and observe how the induced voltage changes in real-time.
+This simulation demonstrates the fundamental electro and magneto statics behind wireless smartphone charging.
 
 ### Physics Background
 
 The simulation models a simplified wireless power transfer system consisting of:
 
 - **Transmitter coil (charging pad):** A circular coil carrying alternating current
-- **Receiver coil (smartphone):** A coaxial circular coil at some distance above the transmitter
+- **Receiver coil (smartphone):** A coaxial circular coil at some distance directly above the transmitter
 
 The key electromagnetic principles demonstrated:
 
@@ -24,7 +24,7 @@ The key electromagnetic principles demonstrated:
 
 ## Key Equations
 
-### Axial Magnetic Field
+### Magnetic Field
 
 The magnetic flux density on the axis of a circular coil with N₁ turns, radius a₁, carrying current I₁:
 
@@ -77,58 +77,8 @@ where ω = 2πf is the angular frequency.
 - Mutual inductance (in µH)
 - Magnetic field strength at receiver (in mT)
 - Flux linkage (in µWb·turns)
-- Interactive voltage vs. distance plot
-- Dynamic coil geometry diagram
-
-## How to Run
-
-### Option 1: Open Directly
-
-Simply open `index.html` in a modern web browser. No server required.
-
-```bash
-# macOS
-open index.html
-
-# Linux
-xdg-open index.html
-
-# Windows
-start index.html
-```
-
-### Option 2: Local Development Server
-
-For a more robust development experience:
-
-```bash
-# Using Python 3
-python -m http.server 8000
-
-# Using Node.js (npx)
-npx serve .
-```
-
-Then navigate to `http://localhost:8000` in your browser.
-
-### Option 3: GitHub Pages
-
-1. Push this repository to GitHub
-2. Go to Settings → Pages
-3. Select "Deploy from a branch" and choose `main` (or `master`)
-4. Your simulation will be available at `https://<username>.github.io/<repo-name>/`
-
-## Project Structure
-
-```
-WirelessChargingSim/
-├── index.html          # Main HTML page
-├── style.css           # Styling (dark theme, responsive)
-├── main.js             # Simulation logic and physics
-├── README.md           # This file
-└── docs/
-    └── physics-notes.md  # Detailed physics derivations
-```
+- voltage vs. distance plot
+- coil geometry diagram
 
 ## Assumptions and Limitations
 
@@ -140,53 +90,19 @@ This simulation makes several simplifying assumptions for educational clarity:
 | Uniform field over receiver | Field varies across the coil area |
 | Air-core coils | Real chargers use ferrite cores |
 | No resistive losses | Real coils have resistance |
-| No capacitive tuning | Real systems use resonant circuits |
-| Quasi-static approximation | Valid at typical Qi frequencies |
 
-These simplifications are appropriate for demonstrating fundamental principles but would need to be relaxed for accurate engineering design.
+These simplifications are appropriate for demonstrating fundamental principles but would need to taken into account for accurate engineering design.
 
-## Educational Use
-
-This simulation is designed for:
-
-- Undergraduate electromagnetics courses
-- Introduction to wireless power transfer
-- Demonstrating Faraday's law and mutual inductance
-- Understanding parameter trade-offs in inductive systems
-
-### Suggested Explorations
+### Exploration
 
 1. **Distance dependency:** Note how voltage drops rapidly with distance (approximately as z⁻³ at large distances)
 2. **Frequency scaling:** Observe linear relationship between voltage and frequency
 3. **Turn ratio effects:** Compare different N₁/N₂ combinations
 4. **Size matching:** Explore how receiver size affects coupling
 
-## Browser Compatibility
-
-Tested and working on:
-- Chrome 90+
-- Firefox 88+
-- Safari 14+
-- Edge 90+
-
-Requires JavaScript enabled and support for ES6+ features.
-
-## Dependencies
-
-- [Chart.js](https://www.chartjs.org/) (loaded via CDN) - for plotting
-- [Google Fonts](https://fonts.google.com/) (loaded via CDN) - JetBrains Mono, IBM Plex Sans
-
-No npm packages or build steps required.
-
-## License
-
-MIT License - Feel free to use, modify, and distribute for educational purposes.
-
 ## References
 
-1. Griffiths, D.J., *Introduction to Electrodynamics*, 4th ed.
-2. Sadiku, M.N.O., *Elements of Electromagnetics*, 7th ed.
-3. Wireless Power Consortium, [Qi Specification](https://www.wirelesspowerconsortium.com/)
+1. Ulaby and Ravaioli, *Fundamentals of Applied Electromagnetics*, 7th ed.
 
 ---
 
