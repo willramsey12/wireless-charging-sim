@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wireless Charging Simulator</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Wireless Charging Simulator</h1>
+        <p class="subtitle">
+          This is a simplified wireless charging system simulator that uses two coaxial coils (transmitter and receiver) to transfer power wirelessly.
+          Adjust the coil parameters below and observe how the voltage induced in the receiver coil changes
+          based on Biot-Savart law, Faraday's law and mutual inductance between coaxial coils.
+        </p>
+      </header>
+
+      <main>
+        <section id="controls" class="panel">
+          <h2>System Parameters</h2>
+          
+          <div class="control-grid">
+            <!-- Transmitter Coil Section -->
+            <div class="control-group">
+              <h3>Transmitter Coil (Pad)</h3>
+              
+              <div class="control-row">
+                <label for="n1-input">Turns N₁</label>
+                <input type="range" id="n1-slider" min="5" max="50" value="20" step="1" />
+                <input type="number" id="n1-input" min="5" max="50" value="20" step="1" />
+              </div>
+
+              <div class="control-row">
+                <label for="a1-input">Radius a₁ (cm)</label>
+                <input type="range" id="a1-slider" min="0.5" max="5" value="2.5" step="0.1" />
+                <input type="number" id="a1-input" min="0.5" max="5" value="2.5" step="0.1" />
+              </div>
+
+              <div class="control-row">
+                <label for="i0-input">Current I₀ (A)</label>
+                <input type="range" id="i0-slider" min="0.1" max="3" value="1.0" step="0.1" />
+                <input type="number" id="i0-input" min="0.1" max="3" value="1.0" step="0.1" />
+              </div>
+            </div>
+
+            <!-- Receiver Coil Section -->
+            <div class="control-group">
+              <h3>Receiver Coil (Phone)</h3>
+              
+              <div class="control-row">
+                <label for="n2-input">Turns N₂</label>
+                <input type="range" id="n2-slider" min="5" max="50" value="15" step="1" />
+                <input type="number" id="n2-input" min="5" max="50" value="15" step="1" />
+              </div>
+
+              <div class="control-row">
+                <label for="a2-input">Radius a₂ (cm)</label>
+                <input type="range" id="a2-slider" min="0.5" max="5" value="2.0" step="0.1" />
+                <input type="number" id="a2-input" min="0.5" max="5" value="2.0" step="0.1" />
+              </div>
+            </div>
+
+            <!-- System Parameters Section -->
+            <div class="control-group">
+              <h3>Operating Conditions</h3>
+              
+              <div class="control-row">
+                <label for="z-input">Separation z (cm)</label>
+                <input type="range" id="z-slider" min="0.1" max="5" value="1.0" step="0.1" />
+                <input type="number" id="z-input" min="0.1" max="5" value="1.0" step="0.1" />
+              </div>
+
+              <div class="control-row">
+                <label for="f-input">Frequency f (kHz)</label>
+                <input type="range" id="f-slider" min="50" max="500" value="200" step="10" />
+                <input type="number" id="f-input" min="50" max="500" value="200" step="10" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="outputs" class="panel">
+          <h2>Simulation Results</h2>
+          
+          <div class="results-container">
+            <div id="numeric-output">
+              <div class="result-card primary">
+                <span class="result-label">Induced Voltage (RMS) from the receiver coil</span>
+                <span class="result-value" id="voltage-output">0.000</span>
+                <span class="result-unit">V</span>
+              </div>
+              
+              <div class="result-card secondary">
+                <span class="result-label">Mutual Inductance</span>
+                <span class="result-value" id="inductance-output">0.000</span>
+                <span class="result-unit">µH</span>
+              </div>
+
+              <div class="result-card secondary">
+                <span class="result-label">Magnetic Field B<sub>z</sub> at the receiver coil center</span>
+                <span class="result-value" id="bfield-output">0.000</span>
+                <span class="result-unit">mT</span>
+              </div>
+
+              <div class="result-card secondary">
+                <span class="result-label">Flux Linkage λ₂</span>
+                <span class="result-value" id="flux-output">0.000</span>
+                <span class="result-unit">µWb·turns</span>
+              </div>
+            </div>
+
+            <div class="chart-container">
+              <h3>Induced Voltage vs. Distance</h3>
+              <canvas id="voltage-chart"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <section id="coil-diagram" class="panel">
+          <h2>Coil Geometry</h2>
+          <div class="diagram-container">
+            <canvas id="geometry-canvas" width="400" height="250"></canvas>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <div class="info-section">
+          <h3>About This Simulation</h3>
+          <p>
+            This simulation models inductive wireless power transfer using two coaxial circular coils.
+            The transmitter coil carries an alternating current, creating a time-varying magnetic field.
+            By Faraday's law, this induces a voltage in the receiver coil. 
+          </p>
+          <details>
+            <summary>Assumptions & Limitations</summary>
+            <ul>
+              <li>Perfect coaxial alignment between coils</li>
+              <li>Magnetic field assumed equal to the field at the receiver coil center and uniform across the receiver coil area</li>
+              <li>No resistive losses in the coils</li>
+              <li>Air-core coils only (no ferrite cores or shielding)</li>
+            </ul>
+          </details>
+        </div>
+        <p class="copyright">
+          EENG386 Group Project by Avery Christie, Brayden Duerksen, Jeremiah Will, Kendall Klestinski, Sean Gilbert, and Will Ramsey 
+          <a href="docs/physics-notes.md" target="_blank">View detailed notes on the calculation derivations: </a>
+        </p>
+      </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>
