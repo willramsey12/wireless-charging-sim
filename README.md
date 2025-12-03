@@ -106,5 +106,5 @@ These simplifications are appropriate for demonstrating fundamental principles b
 
 ---
 
-*This simulation was created as an educational tool to illustrate electromagnetic induction principles in the context of wireless charging technology.*
+*This simulation was created for Dr. Sihua Shao's EENG386 final project in the context of wireless charging tech and how it applies to electromagnetics fundamentals.*
 
